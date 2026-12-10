@@ -1264,3 +1264,4 @@ svg { flex: 0 0 auto; }
 .fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .fa-logo-preview { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
 .dashboard-grid > .section-card, .dashboard-grid > * { align-self: start; }
+
