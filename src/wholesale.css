@@ -509,8 +509,9 @@ svg { flex: 0 0 auto; }
   .search-control { min-width: 150px; }
 }
 @media (max-width: 680px) {
-  .app-shell { display: flex; flex-direction: column; }
-  .sidebar { position: relative; z-index: 2; width: 100%; height: auto; flex: 0 0 auto; padding: 10px 14px 8px; }
+  html, body { width: 100%; overflow-x: clip; }
+  .app-shell { display: flex; width: 100%; min-width: 0; flex-direction: column; overflow-x: clip; }
+  .sidebar { position: relative; z-index: 2; align-self: stretch; width: 100%; min-width: 0; height: auto; flex: 0 0 auto; padding: 10px 14px 8px; }
   .brand { padding: 0 3px 10px; }
   .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
   .brand-mark svg { width: 18px; height: 18px; }
@@ -548,7 +549,8 @@ svg { flex: 0 0 auto; }
   .company-data-notice p { font-size: 9px; }
   .demo-badge { display: none; }
   .feedback-message { margin: 9px 12px 0; font-size: 9px; }
-  .page-content { padding: 14px 12px 12px; }
+  .main-area { width: 100%; min-width: 0; }
+  .page-content { width: 100%; min-width: 0; padding: 14px 12px 12px; }
   .view-stack { gap: 12px; }
   .app-footer { flex-wrap: wrap; padding: 11px 13px 14px; font-size: 8px; }
   .welcome-banner, .pharmacy-hero, .driver-hero { min-height: 105px; padding: 16px; border-radius: 13px; }
@@ -565,10 +567,11 @@ svg { flex: 0 0 auto; }
   .metric-label { font-size: 8px; }
   .metric-value { font-size: 15px; }
   .metric-hint { font-size: 8px; }
-  .dashboard-grid { grid-template-columns: 1fr; gap: 10px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .dashboard-wide { grid-column: 1; }
   .dashboard-side-card { grid-column: 1; grid-row: auto; min-height: 142px; }
   .section-card { padding: 13px 11px 12px; border-radius: 11px; }
+  .section-card-head, .section-heading, .section-card-head > * { min-width: 0; }
   .section-card-head { gap: 8px; margin-bottom: 11px; }
   .section-card-head h3 { font-size: 11px; }
   .section-card-head p { max-width: 185px; font-size: 8px; }
@@ -576,6 +579,8 @@ svg { flex: 0 0 auto; }
   .section-heading h2 { font-size: 17px; }
   .section-heading p { font-size: 9px; }
   .section-heading-action { width: 100%; justify-content: flex-start; }
+  .inventory-actions { width: 100%; }
+  .inventory-actions > button { flex: 1; justify-content: center; }
   .primary-button, .danger-button { min-height: 33px; padding-inline: 9px; font-size: 9px; }
   .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-strip > div { padding: 9px 10px; border-bottom: 1px solid #edf1f0; }
@@ -586,6 +591,7 @@ svg { flex: 0 0 auto; }
   .section-card-head:has(.search-control) { align-items: stretch; flex-direction: column; }
   .search-control { width: 100%; min-width: 0; height: 33px; }
   .filter-chip { min-height: 27px; padding-inline: 8px; font-size: 8px; }
+  .table-wrap { max-width: 100%; min-width: 0; overscroll-behavior-inline: contain; }
   .data-table { min-width: 620px; }
   .orders-table { min-width: 900px; }
   .inventory-table { min-width: 850px; }
@@ -1259,23 +1265,3 @@ svg { flex: 0 0 auto; }
 .fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .fa-logo-preview { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
 .dashboard-grid > .section-card, .dashboard-grid > * { align-self: start; }
-
-/* Account sign-in & setup */
-.google-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid #747775; border-radius: 12px; background: #ffffff; color: #1f1f1f; font: 500 14px/20px inherit; cursor: pointer; }
-.google-button:hover { background: #f7f8f8; }
-.auth-divider { display: flex; align-items: center; gap: 10px; color: #6d7f7b; font-size: 13px; }
-.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #e3ebe8; }
-.account-choices { display: grid; gap: 10px; margin-bottom: 18px; }
-.account-choice { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #e3ebe8; border-radius: 14px; background: #fff; text-align: start; cursor: pointer; font: inherit; }
-.account-choice svg { width: 22px; height: 22px; color: #1d6b64; flex-shrink: 0; }
-.account-choice span { display: flex; flex-direction: column; gap: 2px; }
-.account-choice small { color: #6d7f7b; }
-.account-choice.active { border-color: #1d6b64; background: #eef7f5; box-shadow: 0 0 0 2px rgba(29, 107, 100, .15); }
-.auth-hint { color: #6d7f7b; }
-.auth-link-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: none; color: #6d7f7b; font: inherit; cursor: pointer; }
-.auth-link-button svg { width: 16px; height: 16px; }
-.invite-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.invite-panel select { min-height: 40px; padding: 0 10px; border: 1px solid #e3ebe8; border-radius: 10px; font: inherit; }
-.invite-code { padding: 8px 14px; border-radius: 10px; background: #eef7f5; font: 700 18px/1.2 monospace; letter-spacing: 2px; }
-.account-signout { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #e3ebe8; border-radius: 12px; background: #fff; color: #b3261e; font: inherit; cursor: pointer; }
-.account-signout svg { width: 16px; height: 16px; }
